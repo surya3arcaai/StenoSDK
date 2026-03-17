@@ -1,0 +1,11 @@
+node_modules/
+dist/
+release/
+.env
+*.dmg
+*.exe
+*.AppImage
+.DS_Store
+thumbs.db
+src/native/macos/stenovault-audio-capture
+src/native/windows/stenovault-audio-capture.exe

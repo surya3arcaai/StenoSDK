@@ -1,0 +1,43 @@
+appId: com.stenovault.recorder
+productName: Stenovault Recorder
+copyright: Copyright © 2024 Stenovault
+
+directories:
+  output: release
+  buildResources: assets
+
+files:
+  - dist/**/*
+  - assets/**/*
+  - "!node_modules/**/{test,tests,__tests__}/**"
+  - "!node_modules/**/*.map"
+
+mac:
+  target:
+    - target: dmg
+      arch:
+        - universal
+  category: public.app-category.productivity
+  icon: assets/icon.png
+  hardenedRuntime: true
+  entitlements: entitlements.mac.plist
+  entitlementsInherit: entitlements.mac.plist
+  extendInfo:
+    NSMicrophoneUsageDescription: "Stenovault Recorder needs microphone access for audio capture."
+    NSScreenCaptureUsageDescription: "Stenovault Recorder needs screen recording permission to capture system audio."
+
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: assets/icon.png
+
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+
+publish:
+  provider: generic
+  url: https://releases.stenovault.com
